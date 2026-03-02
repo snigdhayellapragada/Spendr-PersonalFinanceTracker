@@ -1,0 +1,602 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #0a0a0f;
+    color: #ffffff;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.light body {
+    background-color: #f0f0fa;
+    color: #1a1a2e;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.5;
+  }
+
+  html.light input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(0);
+    opacity: 0.5;
+  }
+}
+
+@layer components {
+  /* === GLASSMORPHISM CARDS === */
+  .glass-card {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+  }
+
+  .glass-card-strong {
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+  }
+
+  html.light .glass-card {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(0, 0, 0, 0.07);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  html.light .glass-card-strong {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  /* === GRADIENT BUTTON === */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    user-select: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0px);
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+  }
+
+  html.light .btn-secondary {
+    color: #1a1a2e;
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* === GRADIENT TEXT === */
+  .gradient-text {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* === SKELETON SHIMMER === */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.09) 50%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+    border-radius: 8px;
+  }
+
+  html.light .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.05) 0%,
+      rgba(0, 0, 0, 0.1) 50%,
+      rgba(0, 0, 0, 0.05) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  /* === SAFE AREA PADDING === */
+  .pb-safe {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pt-safe {
+    padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+  }
+
+  /* === SCROLLBAR HIDE === */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* === GRADIENT BORDER TRICK === */
+  .gradient-border {
+    position: relative;
+    background: #16161f;
+    border-radius: 16px;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* === FAB === */
+  .fab {
+    position: fixed;
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    right: 1.25rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    box-shadow: 0 4px 24px rgba(99, 102, 241, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 40;
+    border: none;
+    color: white;
+    transition: all 0.2s ease;
+  }
+
+  .fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.65);
+  }
+
+  .fab:active {
+    transform: scale(0.96);
+  }
+
+  /* === INPUT STYLES === */
+  .input-field {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .input-field:focus {
+    border-color: rgba(99, 102, 241, 0.6);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  }
+
+  .input-field::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  html.light .input-field {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.12);
+    color: #1a1a2e;
+  }
+
+  html.light .input-field::placeholder {
+    color: rgba(0, 0, 0, 0.35);
+  }
+
+  html.light .input-field:focus {
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  /* === PAGE SCROLL CONTAINER === */
+  .page-scroll {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  /* === BOTTOM NAV === */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: rgba(10, 10, 15, 0.85);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  html.light .bottom-nav {
+    background: rgba(248, 248, 255, 0.92);
+    border-top-color: rgba(0, 0, 0, 0.08);
+  }
+
+  /* === MODAL OVERLAY === */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  html.light .modal-overlay {
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  /* === MODAL SHEET (bottom slide-up panels) === */
+  .modal-sheet {
+    background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  html.light .modal-sheet {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f8ff 100%);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  /* === MODAL HANDLE BAR === */
+  .modal-handle {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  html.light .modal-handle {
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  /* === MODAL CLOSE BUTTON === */
+  .modal-close-btn {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  html.light .modal-close-btn {
+    background: rgba(0, 0, 0, 0.07);
+  }
+
+  /* === CATEGORY PILL === */
+  .category-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 100px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .category-pill.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3));
+    border-color: rgba(99, 102, 241, 0.5);
+    color: #ffffff;
+  }
+
+  html.light .category-pill {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: rgba(0, 0, 0, 0.65);
+  }
+
+  html.light .category-pill.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
+    border-color: rgba(99, 102, 241, 0.4);
+    color: #5355c8;
+  }
+
+  /* === TYPE TOGGLE BACKGROUND === */
+  .type-toggle-bg {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  html.light .type-toggle-bg {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  /* === AMOUNT INPUT (transparent with colored border) === */
+  .amount-input {
+    color: #ffffff;
+  }
+
+  html.light .amount-input {
+    color: #1a1a2e;
+  }
+
+  /* === SETTINGS TOGGLE (inactive state) === */
+  .settings-toggle {
+    /* Inactive state */
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  html.light .settings-toggle {
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  /* === CANCEL BUTTON (in dialogs) === */
+  .cancel-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  html.light .cancel-btn {
+    background: rgba(0, 0, 0, 0.07);
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  /* === CURRENCY OPTION (unselected state) === */
+  .currency-option {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  html.light .currency-option {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.07);
+  }
+
+  /* === NOTIFICATION ITEMS === */
+  .notif-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  html.light .notif-item {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.06);
+  }
+
+  .notif-unread {
+    background: rgba(99, 102, 241, 0.07);
+    border-color: rgba(99, 102, 241, 0.2);
+  }
+
+  html.light .notif-unread {
+    background: rgba(99, 102, 241, 0.08);
+    border-color: rgba(99, 102, 241, 0.25);
+  }
+
+  /* === BELL ICON === */
+  .bell-icon {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  html.light .bell-icon {
+    color: rgba(0, 0, 0, 0.5);
+  }
+
+  .bell-active {
+    color: #818cf8;
+  }
+
+  /* === ICON ADAPTIVE (white in dark, dark in light) === */
+  .icon-adaptive {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  html.light .icon-adaptive {
+    color: rgba(0, 0, 0, 0.65);
+  }
+
+  /* === PAGE TITLE (main headings) === */
+  .page-title {
+    color: #ffffff;
+  }
+
+  html.light .page-title {
+    color: #1a1a2e;
+  }
+
+  /* === SECTION DIVIDER BORDER === */
+  .section-divider-border {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  html.light .section-divider-border {
+    border-bottom-color: rgba(0, 0, 0, 0.07);
+  }
+
+  /* === PROGRESS TRACK (bar background) === */
+  .progress-track {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  html.light .progress-track {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  /* === ACHIEVEMENT UNLOCKED === */
+  .achievement-unlocked {
+    border-color: rgba(99, 102, 241, 0.25) !important;
+    background: rgba(99, 102, 241, 0.06) !important;
+  }
+
+  html.light .achievement-unlocked {
+    border-color: rgba(99, 102, 241, 0.3) !important;
+    background: rgba(99, 102, 241, 0.05) !important;
+  }
+
+  /* === BUDGET CIRCLE SVG — currentColor uses page-title color === */
+  .budget-circle {
+    color: #ffffff;
+  }
+
+  html.light .budget-circle {
+    color: #1a1a2e;
+  }
+}
+
+@layer utilities {
+  .text-muted {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  html.light .text-muted {
+    color: rgba(0, 0, 0, 0.5);
+  }
+
+  .text-secondary {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  html.light .text-secondary {
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin: 0;
+  }
+
+  html.light .divider {
+    border-top-color: rgba(0, 0, 0, 0.07);
+  }
+}
+
+/* ============================================================
+   LIGHT MODE — GLOBAL TEXT OVERRIDES
+   Tailwind's `text-white` is hardcoded white — override for
+   all standard content, keep white for buttons/badges/icons
+   that sit on colored backgrounds.
+   ============================================================ */
+
+html.light .text-white {
+  color: #1a1a2e;
+}
+
+/* Always keep white text on gradient/colored backgrounds */
+html.light .btn-primary,
+html.light .btn-primary *,
+html.light .fab,
+html.light .fab * {
+  color: #ffffff !important;
+}
+
+/* Gradient text: -webkit-text-fill-color controls display */
+html.light .gradient-text {
+  color: transparent;
+}
+
+/* Calendar — day cells that are colored need readable text */
+html.light .calendar-day-text {
+  color: #1a1a2e;
+}
+
+/* Charts — axis ticks and tooltips */
+html.light .recharts-cartesian-axis-tick text,
+html.light .recharts-legend-item-text {
+  fill: rgba(0, 0, 0, 0.6) !important;
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+html.light .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Skeleton visible on light backgrounds */
+html.light .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  background-size: 200% 100%;
+}
